@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruang tim CurhaTarot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/1.6 Onest,system-ui,sans-serif;background:#eadfff;color:#25104A}main{max-width:760px;margin:auto;padding:32px 20px}
+h1{font:400 34px/1.1 "Bagel Fat One",sans-serif;margin-bottom:12px}[hidden]{display:none!important}
+.k{background:#FFF8EC;border-radius:16px;padding:20px;margin-top:16px}.k p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.b{border-left:4px solid #7A3CF0;padding-left:12px}label{display:block;font-weight:700;margin-top:14px}
+input,textarea{width:100%;font:inherit;color:inherit;padding:10px;border:2px solid #CBB2FF;border-radius:10px;background:#fff;margin-top:6px}textarea{min-height:110px}
+button{font:700 15px Onest,sans-serif;color:#25104A;background:#FFE05A;border:0;border-radius:10px;padding:11px 16px;margin:10px 8px 0 0;cursor:pointer}button.s{background:#eadfff}
+.i{background:#7A3CF0;color:#FFF8EC;border-radius:16px;padding:18px;margin-top:16px}.i a{color:inherit}
+</style></head><body><main>
+<h1>Ruang tim CurhaTarot</h1>
+<form id="masuk"><label>Sandi kamu<input id="sandi" type="password" autocomplete="current-password" required></label><button>Masuk</button></form>
+<p id="info" role="status"></p>
+<div id="isi" hidden><div class="i"><b>Sebelum balas</b><br>Dengerin dulu, validasi perasaannya, baru kasih langkah kecil. Jangan mendiagnosis, nyaranin obat, minta kontak pribadi, atau ngaku psikolog. Kalau ada tanda mau nyakitin diri atau lagi dalam bahaya, arahin ke <a href="https://www.healing119.id" rel="noopener">119 ext 8</a> atau 112.</div>
+<button class="s" id="ulang" type="button">Muat ulang</button><div id="daftar"></div></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};let sandi="";
+async function kirim(aksi,d={}){const r=await fetch("/api/"+aksi,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sandi,...d})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.pesan||"Gagal, coba lagi.");return j}
+async function muat(){try{const d=await kirim("tim-daftar");$("masuk").hidden=true;$("isi").hidden=false;$("info").textContent="Hai "+d.nama+", ada "+d.isi.filter(c=>!c.balasan.length).length+" curhat yang belum dibalas.";
+$("daftar").textContent="";d.isi.forEach(c=>$("daftar").append(kotak(c)));if(!d.isi.length)$("daftar").append(el("p","Belum ada curhat masuk.","k"))}catch(e){$("info").textContent=e.message}}
+function kotak(c){const k=el("div",null,"k");k.append(el("b",c.topik+", "+new Date(c.w).toLocaleString("id-ID")+(c.balasan.length?"":" (belum dibalas)")),el("p",c.teks));
+c.balasan.forEach(b=>k.append(el("p",b.nama+": "+b.teks,"b")));
+const l=el("label","Balasan"),t=el("textarea");l.append(t);const jalan=(b,f)=>b.onclick=async()=>{b.disabled=true;try{await f();await muat()}catch(e){$("info").textContent=e.message;scrollTo(0,0)}b.disabled=false};
+const b=el("button","Kirim balasan");jalan(b,()=>kirim("tim-balas",{id:c.id,teks:t.value}));k.append(l,b);
+if(c.publik){const l2=el("label",c.tampil?"Lagi tampil di website":"Boleh ditampilin. Hapus dulu nama, tempat, dan detail yang bisa dikenali:"),v=el("textarea");v.value=c.tampil||c.usul;l2.append(v);const p=el("button",c.tampil?"Simpan perubahan":"Tampilin anonim","s");jalan(p,()=>kirim("tim-tampil",{id:c.id,teks:v.value}));k.append(l2,p);
+if(c.tampil){const n=el("button","Turunin dari website","s");jalan(n,()=>kirim("tim-tampil",{id:c.id,teks:""}));k.append(n)}}else k.append(el("p","Pemiliknya nggak ngizinin ini ditampilin."));
+let yakin=false;const h=el("button","Hapus permanen","s");h.onclick=async()=>{if(!yakin){yakin=true;h.textContent="Yakin? Klik sekali lagi";return}try{await kirim("tim-hapus",{id:c.id});await muat()}catch(e){$("info").textContent=e.message}};k.append(h);return k}
+$("masuk").onsubmit=e=>{e.preventDefault();sandi=$("sandi").value.trim();muat()};$("ulang").onclick=muat;
+</script></main></body></html>
