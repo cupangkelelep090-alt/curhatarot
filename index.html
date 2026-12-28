@@ -30,7 +30,7 @@ h1{font-size:clamp(44px,8.4vw,92px);margin:36px 0 18px;max-width:11ch}
 .sub{max-width:44ch;font-size:19px}
 main{position:relative}
 #kipas{position:absolute;right:30px;top:-4px;width:400px;height:330px}
-#kipas svg{position:absolute;width:186px;left:107px;top:16px;transform-origin:50% 120%;border:7px solid var(--cream);border-radius:18px;background:var(--cream)}
+#kipas img{position:absolute;width:176px;height:auto;left:112px;top:16px;transform-origin:50% 120%;border-radius:10px;box-shadow:0 6px 22px #25104a73}
 .kertas{position:relative;background:var(--cream);color:var(--ink);border-radius:26px;padding:26px;margin-top:40px}
 .kertas:after{content:"";position:absolute;left:56px;bottom:-37px;border:solid transparent;border-width:0 52px 38px 0;border-right-color:transparent;border-top:38px solid var(--cream);border-bottom:0}
 label,legend{font-weight:700}
@@ -53,12 +53,13 @@ fieldset{border:0;padding:0}
 #hasil{padding-top:76px}
 #hasil h2{font-size:clamp(32px,5vw,52px)}
 .sebar{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:32px 0}
-.kartu{perspective:1100px;width:100%;max-width:250px;aspect-ratio:5/8;background:none;display:block;padding:0}
+.kartu{perspective:1100px;width:100%;max-width:250px;aspect-ratio:1114/1919;background:none;display:block;padding:0}
 .isi{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .buka .isi{transform:rotateY(180deg)}
-.muka{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:10px;background:var(--ink)}
-.muka svg{width:100%;height:100%;display:block}
-.dpn{transform:rotateY(180deg);background:var(--cream)}
+.muka{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 6px 22px #25104a73}
+.muka img{width:100%;height:100%;display:block;object-fit:cover}
+#judul{outline:0}
+.dpn{transform:rotateY(180deg)}
 .kartu:hover .isi:not(.buka *){transform:rotate(-2deg)}
 .pos{font-weight:700;color:var(--yel);margin-bottom:12px}
 .arti{margin-top:16px;max-width:32ch;min-height:9em}
@@ -129,7 +130,7 @@ section.p{padding:64px 0}}
 <details><summary>Ini pengganti psikolog?</summary><p>Bukan. Kalau sedih atau cemasnya nggak hilang-hilang atau mulai ganggu keseharian, ngobrol sama psikolog atau puskesmas terdekat ya.</p></details>
 </div></section>
 
-<footer><div class="w"><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><p>Tarot di sini buat hiburan dan refleksi, bukan saran medis atau psikologis.</p><p>Lagi krisis atau kepikiran nyakitin diri? Telepon <a href="tel:119">119 ext 8</a> atau buka <a href="https://www.healing119.id" rel="noopener">healing119.id</a>. Darurat: <a href="tel:112">112</a>.</p></div></footer>
+<footer><div class="w"><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><p>Tarot di sini buat hiburan dan refleksi, bukan saran medis atau psikologis.</p><p>Gambar kartu: deck Rider-Waite-Smith (1909), ilustrasi oleh Pamela Colman Smith, domain publik.</p><p>Lagi krisis atau kepikiran nyakitin diri? Telepon <a href="tel:119">119 ext 8</a> atau buka <a href="https://www.healing119.id" rel="noopener">healing119.id</a>. Darurat: <a href="tel:112">112</a>.</p></div></footer>
 
 <script>
 const $=i=>document.getElementById(i);
@@ -156,39 +157,9 @@ const K=[
 ["The Sun","Ada hal baik yang kelewat karena kamu fokus ke yang berat.","Ceritain satu kabar baik ke orang terdekat."],
 ["Judgement","Kamu siap berdamai sama versi lama dirimu.","Maafin satu hal yang udah lama kamu ungkit ke diri sendiri."],
 ["The World","Kamu udah jalan lebih jauh daripada yang kamu sadari.","Rayain satu hal yang berhasil kamu selesaiin."]];
-const R=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
-const Y="#FFE05A",P="#7A3CF0",C="#FFF8EC",L="#CBB2FF";
-const st=(x,y,r,f)=>`<path fill="${f}" d="M${x} ${y-r}q${r*.2} ${r*.8} ${r} ${r}q-${r*.8} ${r*.2}-${r} ${r}q-${r*.2}-${r*.8}-${r}-${r}q${r*.8}-${r*.2} ${r}-${r}Z"/>`;
-const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-const pa=(d,f)=>`<path d="${d}" fill="${f}"/>`;
-const li=(d,s,w=8)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const hati=(x,y,f)=>pa(`M${x} ${y+34}q-44-28-44-56a22 22 0 0 1 44-8a22 22 0 0 1 44 8q0 28-44 56Z`,f);
-const G=[
-pa("M30 230L100 130 100 230Z",L)+ci(138,92,24,Y)+li("M112 160q22-16 44 0",C),
-li("M70 86c-40 0-40 44 0 44s20-44 60-44 40 44 0 44-20-44-60-44",Y)+li("M100 160V222",C)+st(100,160,18,Y),
-pa("M44 80h22v150H44zM134 80h22v150h-22z",L)+ci(100,140,30,Y)+ci(110,132,23,P),
-hati(100,130,Y)+li("M100 170V226M100 206q-30 0-34-26M100 206q30 0 34-26",C),
-pa("M46 200V110l28 32 26-52 26 52 28-32v90Z",Y)+pa("M46 210h108v16H46z",C),
-ci(100,104,26,Y)+li("M100 130V226M100 180h28M100 208h28",C,12),
-hati(76,130,Y)+hati(124,166,L),
-pa("M50 100h100v64H50z",Y)+ci(68,192,24,C)+ci(132,192,24,C)+ci(68,192,8,P)+ci(132,192,8,P),
-[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="100" cy="102" rx="15" ry="30" fill="${L}" transform="rotate(${a} 100 150)"/>`).join("")+ci(100,150,34,Y)+li("M88 154q12 10 24 0",P,6),
-li("M100 76v24",C)+pa("M66 104h68l12 100H54Z",L)+st(100,154,36,Y),
-`<circle cx="100" cy="150" r="62" fill="none" stroke="${Y}" stroke-width="12"/>`+li("M100 88V212M38 150H162M56 106L144 194M144 106L56 194",L,6)+ci(100,150,14,C),
-li("M100 80V224M48 104H152M70 224h60",C)+pa("M22 150h52a26 26 0 0 1-52 0ZM126 150h52a26 26 0 0 1-52 0Z",Y)+li("M48 104V150M152 104V150",C,4),
-li("M46 80H154M100 80V150",L)+pa("M78 150h44l-10 46H88Z",C)+ci(100,214,22,Y),
-pa("M100 226q-60-40 0-140 60 100 0 140Z",L)+li("M100 226V130",P,5)+ci(150,96,16,Y),
-pa("M40 90h50l-8 46H48ZM110 170h50l-8 46h-34Z",Y)+li("M84 128q34 6 44 40",C,7),
-`<g fill="none" stroke="${Y}" stroke-width="12"><rect x="66" y="78" width="40" height="64" rx="20"/><rect x="94" y="164" width="40" height="64" rx="20"/></g>`+li("M92 128L108 178",C,12),
-pa("M66 110h68v120H66zM58 90h84v24H58z",L)+pa("M150 60l-44 70h26l-20 56 56-76h-28Z",Y),
-st(100,140,66,Y)+st(48,206,18,C)+st(154,212,22,L),
-ci(100,142,60,Y)+ci(128,124,54,P)+li("M44 222q18-14 36 0t36 0 36 0",C,7),
-[0,45,90,135].map(a=>`<path d="M100 70V230" stroke="${L}" stroke-width="12" stroke-linecap="round" transform="rotate(${a} 100 150)"/>`).join("")+ci(100,150,46,Y)+li("M86 154q14 14 28 0",P,6),
-pa("M50 172L140 92v92L58 186Z",Y)+li("M154 92V184",C,10)+st(60,104,20,L)+st(100,224,14,L),
-`<ellipse cx="100" cy="150" rx="54" ry="74" fill="none" stroke="${Y}" stroke-width="14"/>`+ci(100,150,28,L)+st(100,150,20,C)];
-const depan=i=>`<svg viewBox="0 0 200 320" aria-hidden="true"><rect width="200" height="320" rx="12" fill="${P}"/>${G[i]}<text x="100" y="46" text-anchor="middle" font-family="Bagel Fat One" font-size="26" fill="${C}">${R[i]}</text><text x="100" y="286" text-anchor="middle" font-family="Bagel Fat One" font-size="${K[i][0].length>14?17:22}" fill="${C}">${K[i][0]}</text></svg>`;
-const blkg=`<svg viewBox="0 0 200 320" aria-hidden="true"><rect x="3" y="3" width="194" height="314" rx="12" fill="none" stroke="${L}" stroke-width="4"/>${st(66,134,34,Y)}${li("M112 132q22 28 44 0",C,11)}<path d="M76 184h50q-2 34-25 34t-25-34Z" fill="${C}"/><path d="M146 156q12 18 12 26a12 12 0 0 1-24 0q0-8 12-26Z" fill="${L}"/>${st(100,56,14,Y)}${st(100,270,14,Y)}</svg>`;
-$("kipas").innerHTML=[18,17,19].map((c,i)=>depan(c).replace("<svg",`<svg style="transform:rotate(${i*17-17}deg)"`)).join("");
+const depan=i=>`<img src="kartu/${i}.jpg" width="500" height="861" alt="">`;
+const blkg=`<img src="kartu/belakang.jpg" width="500" height="864" alt="">`;
+$("kipas").innerHTML=[18,17,19].map((c,i)=>depan(c).replace("<img",`<img style="transform:rotate(${i*17-17}deg)"`)).join("");
 const M={"Cinta":"Soal hati memang nggak pernah simpel.","Keluarga":"Rumah kadang justru yang paling bikin capek, ya.","Kerjaan":"Capek kerja itu valid.","Sekolah / kuliah":"Pasti banyak yang numpuk di kepala.","Pertemanan":"Drama teman itu beneran nguras tenaga.","Diri sendiri":"Makasih udah jujur sama diri sendiri.","Random aja":"Oke, udah keluar semua ya."};
 $("mood").innerHTML=Object.keys(M).map((m,i)=>`<label><input type="radio" name="m" value="${m}"${i==6?" checked":""}><span>${m}</span></label>`).join("");
 const bahaya=/bunuh diri|bundir|akhiri hidup|mengakhiri hidup|ngakhirin hidup|(pengen|pengin|ingin|mau|mending|pgn|pingin)( \S+)? (mati|mokad)\b|(ga|gak|nggak|ngga|enggak|tidak|tak)( \S+)? (mau|pengen|ingin|pengin|kuat) hidup|(nyakitin|menyakiti|nyakiti|lukai|melukai|ngelukain) diri|self ?harm|suicid|nyilet|sayat|capek hidup|cape hidup|lelah hidup/i;
