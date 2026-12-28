@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CurhaTarot: Tempat Curhat Online + Tarot Gratis</title>
+<meta name="description" content="Tulis curhatmu tanpa daftar dan tanpa nama, lalu buka 3 kartu tarot gratis buat bahan refleksi. Curhatmu nggak dikirim ke mana-mana.">
+<meta name="theme-color" content="#7A3CF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%237A3CF0'/%3E%3Cpath d='M140 55h232q35 0 35 35v282q0 35-35 35H253l-71 57q-13 10-13-7v-50h-29q-35 0-35-35V90q0-35 35-35Z' fill='%23FFF8EC'/%3E%3Cpath d='M189 139q13 46 59 59-46 13-59 59-13-46-59-59 46-13 59-59Z' fill='%237A3CF0'/%3E%3Cpath d='M286 190q39 50 78 0' fill='none' stroke='%2325104A' stroke-width='25' stroke-linecap='round'/%3E%3Cpath d='M214 284h84q-3 50-42 50t-42-50Z' fill='%2325104A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#25104A;--pur:#7A3CF0;--lil:#CBB2FF;--yel:#FFE05A;--cream:#FFF8EC}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Onest,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3,.logo{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+button{font:700 17px Onest,sans-serif;cursor:pointer;border:0;color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+[hidden]{display:none!important}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+.meja{background:var(--pur);color:var(--cream);padding-bottom:88px}
+nav{display:flex;align-items:center;gap:24px;padding:20px 0}
+.logo{font-size:29px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{display:inline-block;font-weight:400;background:var(--yel);color:var(--ink);padding:3px 7px;margin:0 3px;border-radius:6px;transform:rotate(-7deg)}
+nav a:not(.logo){font-weight:500;text-decoration:none}
+nav a:not(.logo):hover{text-decoration:underline}
+h1{font-size:clamp(44px,8.4vw,92px);margin:36px 0 18px;max-width:11ch}
+.sub{max-width:44ch;font-size:19px}
+main{position:relative}
+#kipas{position:absolute;right:30px;top:-4px;width:400px;height:330px}
+#kipas svg{position:absolute;width:186px;left:107px;top:16px;transform-origin:50% 120%;border:7px solid var(--cream);border-radius:18px;background:var(--cream)}
+.kertas{position:relative;background:var(--cream);color:var(--ink);border-radius:26px;padding:26px;margin-top:40px}
+.kertas:after{content:"";position:absolute;left:56px;bottom:-37px;border:solid transparent;border-width:0 52px 38px 0;border-right-color:transparent;border-top:38px solid var(--cream);border-bottom:0}
+label,legend{font-weight:700}
+textarea{display:block;width:100%;min-height:170px;margin:10px 0 20px;border:0;background:repeating-linear-gradient(transparent 0 33px,#d9c8f7 33px 34px);font:400 18px/34px Onest,sans-serif;color:var(--ink);resize:vertical;outline-offset:8px}
+textarea::placeholder{color:#6d5a92}
+fieldset{border:0;padding:0}
+.mood{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+.mood label{cursor:pointer;font-weight:500}
+.mood input{position:absolute;opacity:0}
+.mood span{display:block;padding:9px 16px;border-radius:10px;background:#eadfff}
+.mood input:checked+span{background:var(--ink);color:var(--cream)}
+.mood input:focus-visible+span{outline:3px solid var(--pur);outline-offset:2px}
+.btn{background:var(--yel);padding:15px 24px;border-radius:12px}
+.btn:hover{background:#ffd52b}
+.btn.alt{background:#eadfff}
+.aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kecil{font-size:15px}
+.bantuan{background:var(--yel);color:var(--ink);border-radius:18px;padding:24px;margin-top:64px}
+.bantuan h2{font-size:28px;margin-bottom:8px}
+#hasil{padding-top:76px}
+#hasil h2{font-size:clamp(32px,5vw,52px)}
+.sebar{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:32px 0}
+.kartu{perspective:1100px;width:100%;max-width:250px;aspect-ratio:5/8;background:none;display:block;padding:0}
+.isi{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.buka .isi{transform:rotateY(180deg)}
+.muka{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:10px;background:var(--ink)}
+.muka svg{width:100%;height:100%;display:block}
+.dpn{transform:rotateY(180deg);background:var(--cream)}
+.kartu:hover .isi:not(.buka *){transform:rotate(-2deg)}
+.pos{font-weight:700;color:var(--yel);margin-bottom:12px}
+.arti{margin-top:16px;max-width:32ch;min-height:9em}
+.arti h3{font-size:25px;margin-bottom:6px}
+section.p{padding:88px 0}
+section h2{font-size:clamp(32px,5vw,52px);margin-bottom:20px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.dua p+p{margin-top:14px}
+#diary{background:#eadfff}
+.catat{background:var(--cream);border-radius:16px;padding:20px;margin-top:14px}
+.catat p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.catat button{background:none;padding:0;text-decoration:underline;font-size:15px}
+details{border-top:2px solid var(--lil);padding:18px 0}
+summary{font-weight:700;cursor:pointer;font-size:19px}
+details p{margin-top:8px;max-width:62ch}
+footer{background:var(--ink);color:var(--cream);padding:48px 0}
+footer p{max-width:64ch;margin-top:14px}
+@media(max-width:960px){#kipas{display:none}}
+@media(max-width:720px){
+nav{gap:16px}nav a:not(.logo){font-size:15px}.logo{font-size:23px}
+nav a.x{display:none}
+.sebar{grid-template-columns:1fr;gap:36px}
+.slot{display:grid;grid-template-columns:128px 1fr;gap:0 18px}.pos{grid-column:1/-1}
+.arti{margin:0;min-height:0}
+.dua{grid-template-columns:1fr;gap:40px}
+section.p{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="meja"><div class="w">
+<nav><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><a class="x" href="#cara">Cara main</a><a href="#diary">Diary</a><a href="#tanya">Tanya jawab</a></nav>
+<main>
+<div id="kipas" aria-hidden="true"></div>
+<h1>Curhat dulu, buka kartu kemudian.</h1>
+<p class="sub">Tumpahin aja semuanya. Nggak perlu daftar atau pakai nama. Habis itu, buka tiga kartu tarot gratis buat nemenin kamu mikir.</p>
+<form class="kertas" id="form">
+<label for="teks">Lagi kepikiran apa?</label>
+<textarea id="teks" maxlength="3000" required placeholder="Jadi gini..."></textarea>
+<fieldset><legend>Ini soal apa?</legend><div class="mood" id="mood"></div></fieldset>
+<div class="aksi"><button class="btn">Selesai, buka kartuku</button><span class="kecil">Curhatmu nggak dikirim ke mana-mana.</span></div>
+</form>
+<div class="bantuan" id="bantuan" role="alert" hidden>
+<h2>Sebentar, kamu lagi aman nggak?</h2>
+<p>Yang kamu tulis kedengarannya berat banget, dan kamu nggak harus nanggung ini sendirian. Tolong hubungi orang yang kamu percaya sekarang, atau telepon <a href="tel:119"><b>119 ext 8</b></a> (juga lewat <a href="https://www.healing119.id" rel="noopener"><b>healing119.id</b></a>) buat ngobrol sama konselor. Kalau kamu dalam bahaya, langsung telepon <a href="tel:112"><b>112</b></a> atau ke IGD terdekat.</p>
+<p>Kartunya kita simpan dulu ya. Kamu lebih penting.</p>
+</div>
+<div id="hasil" hidden>
+<h2 id="judul" tabindex="-1"></h2>
+<p class="sub">Tap kartunya satu-satu. Pelan-pelan aja.</p>
+<div class="sebar" id="sebar"></div>
+<div class="aksi"><button class="btn" id="simpan">Simpan ke diary</button><button class="btn alt" id="ulang">Curhat lagi</button><span id="info" role="status"></span></div>
+</div>
+</main>
+</div></div>
+
+<section class="p" id="cara"><div class="w dua">
+<div><h2>Kenapa ada tarotnya?</h2><p>Kadang kita udah tahu lagi ngerasain apa, cuma bingung mulai dari mana. Kartu ngasih kamu satu kata atau gambar buat dipegang, terus sisanya kamu yang isi.</p><p>Jadi kartunya bukan peramal nasib. Anggap aja temen yang nanya balik pertanyaan yang pas.</p></div>
+<div><h2>Cara bacanya</h2><p><b>Kartu pertama</b> soal yang lagi kamu rasain.</p><p><b>Kartu kedua</b> soal sisi yang mungkin belum kamu lihat.</p><p><b>Kartu ketiga</b> ngasih satu langkah kecil yang bisa dicoba besok.</p><p>Nggak relate? Nggak apa-apa. Ambil yang kepake, tinggalin sisanya.</p></div>
+</div></section>
+
+<section class="p" id="diary"><div class="w"><h2>Diary kamu</h2><p>Cuma kesimpan di browser ini. Kalau data browser dihapus, diary-nya ikut hilang.</p><div id="daftar"></div></div></section>
+
+<section class="p" id="tanya"><div class="w"><h2>Yang sering bikin penasaran</h2>
+<details><summary>Curhatku dibaca orang nggak?</summary><p>Nggak. Tulisanmu diproses di browser kamu sendiri dan nggak dikirim ke server kami. Kalau kamu simpan ke diary, orang lain yang pakai perangkat dan browser yang sama bisa membukanya.</p></details>
+<details><summary>Beneran gratis?</summary><p>Iya. Curhat dan buka tiga kartu gratis, tanpa daftar.</p></details>
+<details><summary>Ramalannya akurat?</summary><p>Kartunya diambil acak, buat hiburan dan refleksi. Jangan dipakai buat mutusin hal besar soal kesehatan, uang, atau hukum.</p></details>
+<details><summary>Ini pengganti psikolog?</summary><p>Bukan. Kalau sedih atau cemasnya nggak hilang-hilang atau mulai ganggu keseharian, ngobrol sama psikolog atau puskesmas terdekat ya.</p></details>
+</div></section>
+
+<footer><div class="w"><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><p>Tarot di sini buat hiburan dan refleksi, bukan saran medis atau psikologis.</p><p>Lagi krisis atau kepikiran nyakitin diri? Telepon <a href="tel:119">119 ext 8</a> atau buka <a href="https://www.healing119.id" rel="noopener">healing119.id</a>. Darurat: <a href="tel:112">112</a>.</p></div></footer>
+
+<script>
+const $=i=>document.getElementById(i);
+const K=[
+["The Fool","Ada bagian dari kamu yang pengen mulai dari nol, walau belum tahu ujungnya.","Coba satu hal baru yang kecil. Nggak harus langsung jago."],
+["The Magician","Kamu punya lebih banyak modal daripada yang kamu kira.","Tulis tiga hal yang udah kamu bisa, lalu pakai satu."],
+["The High Priestess","Hati kecilmu udah ngomong, cuma ketutup sama suara orang lain.","Diam sepuluh menit tanpa HP, terus dengerin apa yang muncul."],
+["The Empress","Kamu sering ngerawat orang lain, tapi lupa giliran kamu.","Kasih dirimu satu hal yang nyaman hari ini."],
+["The Emperor","Kamu lagi butuh pegangan dan batasan yang jelas.","Bikin satu aturan kecil buat ngelindungin waktumu."],
+["The Hierophant","Ada nilai lama yang lagi kamu pertanyakan, dan itu wajar.","Ngobrol sama orang yang lebih dulu ngalamin hal serupa."],
+["The Lovers","Ini soal pilihan: mana yang sesuai kamu, bukan cuma yang nyenengin orang.","Jujur soal satu hal yang selama ini kamu iyain terpaksa."],
+["The Chariot","Kamu ditarik ke dua arah, makanya capek.","Pilih satu prioritas buat minggu ini. Sisanya antre dulu."],
+["Strength","Bertahan sampai sini itu juga bentuk kuat.","Ngomong ke dirimu selembut kamu ngomong ke sahabat."],
+["The Hermit","Kamu butuh jeda, bukan berarti kamu menjauh.","Ambil waktu sendiri, lalu kabarin satu orang kalau kamu oke."],
+["Wheel of Fortune","Keadaan lagi muter, dan nggak semuanya ada di tanganmu.","Pisahin mana yang bisa kamu atur dan mana yang enggak."],
+["Justice","Ada yang kerasa nggak adil dan pengen kamu lurusin.","Tulis faktanya dulu, baru perasaannya."],
+["The Hanged Man","Mentoknya mungkin minta kamu lihat dari sudut lain.","Tunda satu keputusan sampai kepalamu lebih adem."],
+["Death","Satu bab lagi selesai. Boleh sedih, boleh juga lega.","Lepasin satu hal kecil yang udah nggak cocok sama kamu."],
+["Temperance","Kamu lagi nyari takaran yang pas antara banyak hal.","Kurangi satu hal yang kebanyakan, mulai besok."],
+["The Devil","Ada kebiasaan atau hubungan yang bikin kamu susah lepas.","Kenali pemicunya sekali aja, tanpa nyalahin diri."],
+["The Tower","Sesuatu runtuh tiba-tiba, wajar kalau kamu masih kaget.","Urus yang paling dasar dulu: makan, tidur, dan satu teman cerita."],
+["The Star","Harapanmu masih ada, walau lagi redup.","Simpan satu hal yang pengen kamu tunggu minggu ini."],
+["The Moon","Banyak yang belum jelas, dan pikiranmu ngisi sendiri bagian kosongnya.","Tanya langsung satu hal yang selama ini cuma kamu tebak."],
+["The Sun","Ada hal baik yang kelewat karena kamu fokus ke yang berat.","Ceritain satu kabar baik ke orang terdekat."],
+["Judgement","Kamu siap berdamai sama versi lama dirimu.","Maafin satu hal yang udah lama kamu ungkit ke diri sendiri."],
+["The World","Kamu udah jalan lebih jauh daripada yang kamu sadari.","Rayain satu hal yang berhasil kamu selesaiin."]];
+const R=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const Y="#FFE05A",P="#7A3CF0",C="#FFF8EC",L="#CBB2FF";
+const st=(x,y,r,f)=>`<path fill="${f}" d="M${x} ${y-r}q${r*.2} ${r*.8} ${r} ${r}q-${r*.8} ${r*.2}-${r} ${r}q-${r*.2}-${r*.8}-${r}-${r}q${r*.8}-${r*.2} ${r}-${r}Z"/>`;
+const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const pa=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const li=(d,s,w=8)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hati=(x,y,f)=>pa(`M${x} ${y+34}q-44-28-44-56a22 22 0 0 1 44-8a22 22 0 0 1 44 8q0 28-44 56Z`,f);
+const G=[
+pa("M30 230L100 130 100 230Z",L)+ci(138,92,24,Y)+li("M112 160q22-16 44 0",C),
+li("M70 86c-40 0-40 44 0 44s20-44 60-44 40 44 0 44-20-44-60-44",Y)+li("M100 160V222",C)+st(100,160,18,Y),
+pa("M44 80h22v150H44zM134 80h22v150h-22z",L)+ci(100,140,30,Y)+ci(110,132,23,P),
+hati(100,130,Y)+li("M100 170V226M100 206q-30 0-34-26M100 206q30 0 34-26",C),
+pa("M46 200V110l28 32 26-52 26 52 28-32v90Z",Y)+pa("M46 210h108v16H46z",C),
+ci(100,104,26,Y)+li("M100 130V226M100 180h28M100 208h28",C,12),
+hati(76,130,Y)+hati(124,166,L),
+pa("M50 100h100v64H50z",Y)+ci(68,192,24,C)+ci(132,192,24,C)+ci(68,192,8,P)+ci(132,192,8,P),
+[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="100" cy="102" rx="15" ry="30" fill="${L}" transform="rotate(${a} 100 150)"/>`).join("")+ci(100,150,34,Y)+li("M88 154q12 10 24 0",P,6),
+li("M100 76v24",C)+pa("M66 104h68l12 100H54Z",L)+st(100,154,36,Y),
+`<circle cx="100" cy="150" r="62" fill="none" stroke="${Y}" stroke-width="12"/>`+li("M100 88V212M38 150H162M56 106L144 194M144 106L56 194",L,6)+ci(100,150,14,C),
+li("M100 80V224M48 104H152M70 224h60",C)+pa("M22 150h52a26 26 0 0 1-52 0ZM126 150h52a26 26 0 0 1-52 0Z",Y)+li("M48 104V150M152 104V150",C,4),
+li("M46 80H154M100 80V150",L)+pa("M78 150h44l-10 46H88Z",C)+ci(100,214,22,Y),
+pa("M100 226q-60-40 0-140 60 100 0 140Z",L)+li("M100 226V130",P,5)+ci(150,96,16,Y),
+pa("M40 90h50l-8 46H48ZM110 170h50l-8 46h-34Z",Y)+li("M84 128q34 6 44 40",C,7),
+`<g fill="none" stroke="${Y}" stroke-width="12"><rect x="66" y="78" width="40" height="64" rx="20"/><rect x="94" y="164" width="40" height="64" rx="20"/></g>`+li("M92 128L108 178",C,12),
+pa("M66 110h68v120H66zM58 90h84v24H58z",L)+pa("M150 60l-44 70h26l-20 56 56-76h-28Z",Y),
+st(100,140,66,Y)+st(48,206,18,C)+st(154,212,22,L),
+ci(100,142,60,Y)+ci(128,124,54,P)+li("M44 222q18-14 36 0t36 0 36 0",C,7),
+[0,45,90,135].map(a=>`<path d="M100 70V230" stroke="${L}" stroke-width="12" stroke-linecap="round" transform="rotate(${a} 100 150)"/>`).join("")+ci(100,150,46,Y)+li("M86 154q14 14 28 0",P,6),
+pa("M50 172L140 92v92L58 186Z",Y)+li("M154 92V184",C,10)+st(60,104,20,L)+st(100,224,14,L),
+`<ellipse cx="100" cy="150" rx="54" ry="74" fill="none" stroke="${Y}" stroke-width="14"/>`+ci(100,150,28,L)+st(100,150,20,C)];
+const depan=i=>`<svg viewBox="0 0 200 320" aria-hidden="true"><rect width="200" height="320" rx="12" fill="${P}"/>${G[i]}<text x="100" y="46" text-anchor="middle" font-family="Bagel Fat One" font-size="26" fill="${C}">${R[i]}</text><text x="100" y="286" text-anchor="middle" font-family="Bagel Fat One" font-size="${K[i][0].length>14?17:22}" fill="${C}">${K[i][0]}</text></svg>`;
+const blkg=`<svg viewBox="0 0 200 320" aria-hidden="true"><rect x="3" y="3" width="194" height="314" rx="12" fill="none" stroke="${L}" stroke-width="4"/>${st(66,134,34,Y)}${li("M112 132q22 28 44 0",C,11)}<path d="M76 184h50q-2 34-25 34t-25-34Z" fill="${C}"/><path d="M146 156q12 18 12 26a12 12 0 0 1-24 0q0-8 12-26Z" fill="${L}"/>${st(100,56,14,Y)}${st(100,270,14,Y)}</svg>`;
+$("kipas").innerHTML=[18,17,19].map((c,i)=>depan(c).replace("<svg",`<svg style="transform:rotate(${i*17-17}deg)"`)).join("");
+const M={"Cinta":"Soal hati memang nggak pernah simpel.","Keluarga":"Rumah kadang justru yang paling bikin capek, ya.","Kerjaan":"Capek kerja itu valid.","Sekolah / kuliah":"Pasti banyak yang numpuk di kepala.","Pertemanan":"Drama teman itu beneran nguras tenaga.","Diri sendiri":"Makasih udah jujur sama diri sendiri.","Random aja":"Oke, udah keluar semua ya."};
+$("mood").innerHTML=Object.keys(M).map((m,i)=>`<label><input type="radio" name="m" value="${m}"${i==6?" checked":""}><span>${m}</span></label>`).join("");
+const bahaya=/bunuh diri|bundir|akhiri hidup|mengakhiri hidup|ngakhirin hidup|(pengen|pengin|ingin|mau|mending|pgn|pingin)( \S+)? (mati|mokad)\b|(ga|gak|nggak|ngga|enggak|tidak|tak)( \S+)? (mau|pengen|ingin|pengin|kuat) hidup|(nyakitin|menyakiti|nyakiti|lukai|melukai|ngelukain) diri|self ?harm|suicid|nyilet|sayat|capek hidup|cape hidup|lelah hidup/i;
+let kini=null;
+$("form").onsubmit=e=>{e.preventDefault();
+ const t=$("teks").value.trim();if(!t)return;
+ if(bahaya.test(t)){$("hasil").hidden=true;$("bantuan").hidden=false;$("bantuan").scrollIntoView({block:"center"});return}
+ $("bantuan").hidden=true;
+ const m=document.querySelector("[name=m]:checked").value,d=K.map((_,i)=>i),k=[];
+ while(k.length<3)k.push(d.splice(Math.floor(Math.random()*d.length),1)[0]);
+ kini={t,m,k,w:Date.now()};$("judul").textContent=M[m];$("info").textContent="";$("simpan").disabled=false;
+ $("sebar").innerHTML=["Yang lagi kamu rasain","Yang mungkin belum kamu lihat","Langkah kecil buat besok"].map((p,i)=>`<div class="slot"><p class="pos">${p}</p><button class="kartu" type="button" data-i="${i}" aria-label="Buka kartu: ${p}"><span class="isi"><span class="muka">${blkg}</span><span class="muka dpn">${depan(k[i])}</span></span></button><div class="arti" aria-live="polite"></div></div>`).join("");
+ $("hasil").hidden=false;$("judul").focus({preventScroll:true});$("hasil").scrollIntoView()};
+$("sebar").onclick=e=>{const b=e.target.closest(".kartu");if(!b||b.classList.contains("buka"))return;
+ const i=+b.dataset.i,c=K[kini.k[i]];b.classList.add("buka");b.setAttribute("aria-label",c[0]);
+ b.nextElementSibling.innerHTML=`<h3>${c[0]}</h3><p>${c[i==2?2:1]}</p>`};
+const baca=()=>{try{return JSON.parse(localStorage.getItem("curhatarot"))||[]}catch{return[]}};
+const tulis=a=>{try{localStorage.setItem("curhatarot",JSON.stringify(a));return true}catch{return false}};
+function daftar(){const a=baca(),box=$("daftar");box.textContent="";
+ if(!a.length){const p=document.createElement("p");p.className="catat";p.textContent="Masih kosong. Habis curhat, pencet “Simpan ke diary” kalau mau nyimpen.";box.append(p);return}
+ a.forEach((c,i)=>{const d=document.createElement("div");d.className="catat";
+ const h=document.createElement("b");h.textContent=new Date(c.w).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+", "+c.m;
+ const p=document.createElement("p");p.textContent=c.t;
+ const s=document.createElement("p");s.textContent="Kartu: "+c.k.map(x=>K[x][0]).join(", ");
+ const b=document.createElement("button");b.textContent="Hapus";b.onclick=()=>{const z=baca();z.splice(i,1);tulis(z);daftar()};
+ d.append(h,p,s,b);box.append(d)})}
+$("simpan").onclick=()=>{const ok=tulis([kini,...baca()]);$("info").textContent=ok?"Kesimpan di diary.":"Gagal nyimpen, browser kamu ngeblok penyimpanan.";$("simpan").disabled=ok;daftar()};
+$("ulang").onclick=()=>{$("form").reset();$("hasil").hidden=true;$("teks").focus()};
+daftar();
+</script>
+</body>
+</html>
