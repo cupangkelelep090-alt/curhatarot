@@ -1,0 +1,36 @@
+name: Ambil gambar kartu tarot
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ambil-kartu.yml']
+permissions:
+  contents: write
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh scan Rider-Waite-Smith (public domain) dari Wikimedia Commons
+        run: |
+          set -e
+          mkdir -p kartu
+          ambil() {
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -A 'CurhaTarot/1.0 (https://github.com/cupangkelelep090-alt/curhatarot)' -o "kartu/$1.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/$2?width=500"
+            file "kartu/$1.jpg" | grep -q 'JPEG image'
+            sleep 2
+          }
+          i=0
+          for n in 00_Fool 01_Magician 02_High_Priestess 03_Empress 04_Emperor 05_Hierophant 06_Lovers 07_Chariot 08_Strength 09_Hermit 10_Wheel_of_Fortune 11_Justice 12_Hanged_Man 13_Death 14_Temperance 15_Devil 16_Tower 17_Star 18_Moon 19_Sun 20_Judgement 21_World; do
+            ambil "$i" "RWS_Tarot_$n.jpg"
+            i=$((i+1))
+          done
+          ambil belakang 'Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg'
+          ls -la kartu
+      - name: Simpan ke repo
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kartu
+          git diff --cached --quiet || git commit -m 'Tambah scan kartu tarot asli'
+          git pull --rebase
+          git push
