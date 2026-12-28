@@ -44,6 +44,7 @@ fieldset{border:0;padding:0}
 .mood input:checked+span{background:var(--ink);color:var(--cream)}
 .mood input:focus-visible+span{outline:3px solid var(--pur);outline-offset:2px}
 .btn{background:var(--yel);padding:15px 24px;border-radius:12px}
+#langsung{margin-top:24px}
 .btn:hover{background:#ffd52b}
 .btn.alt{background:#eadfff}
 .aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -96,6 +97,7 @@ section.p{padding:64px 0}}
 <div id="kipas" aria-hidden="true"></div>
 <h1>Curhat dulu, buka kartu kemudian.</h1>
 <p class="sub">Tumpahin aja semuanya. Nggak perlu daftar atau pakai nama. Habis itu, buka tiga kartu tarot gratis buat nemenin kamu mikir.</p>
+<button class="btn" id="langsung" type="button">Tarik ramalan tarot gratis</button>
 <form class="kertas" id="form">
 <label for="teks">Lagi kepikiran apa?</label>
 <textarea id="teks" maxlength="3000" required placeholder="Jadi gini..."></textarea>
@@ -168,11 +170,13 @@ $("form").onsubmit=e=>{e.preventDefault();
  const t=$("teks").value.trim();if(!t)return;
  if(bahaya.test(t)){$("hasil").hidden=true;$("bantuan").hidden=false;$("bantuan").scrollIntoView({block:"center"});return}
  $("bantuan").hidden=true;
- const m=document.querySelector("[name=m]:checked").value,d=K.map((_,i)=>i),k=[];
+ tarik(t,document.querySelector("[name=m]:checked").value)};
+function tarik(t,m){const d=K.map((_,i)=>i),k=[];
  while(k.length<3)k.push(d.splice(Math.floor(Math.random()*d.length),1)[0]);
- kini={t,m,k,w:Date.now()};$("judul").textContent=M[m];$("info").textContent="";$("simpan").disabled=false;
+ kini={t,m,k,w:Date.now()};$("judul").textContent=M[m]||"Ini tiga kartu buat kamu.";$("info").textContent="";$("simpan").disabled=false;
  $("sebar").innerHTML=["Yang lagi kamu rasain","Yang mungkin belum kamu lihat","Langkah kecil buat besok"].map((p,i)=>`<div class="slot"><p class="pos">${p}</p><button class="kartu" type="button" data-i="${i}" aria-label="Buka kartu: ${p}"><span class="isi"><span class="muka">${blkg}</span><span class="muka dpn">${depan(k[i])}</span></span></button><div class="arti" aria-live="polite"></div></div>`).join("");
- $("hasil").hidden=false;$("judul").focus({preventScroll:true});$("hasil").scrollIntoView()};
+ $("hasil").hidden=false;$("judul").focus({preventScroll:true});$("hasil").scrollIntoView()}
+$("langsung").onclick=()=>tarik("(Tarik kartu tanpa curhat)","Ramalan tarot gratis");
 $("sebar").onclick=e=>{const b=e.target.closest(".kartu");if(!b||b.classList.contains("buka"))return;
  const i=+b.dataset.i,c=K[kini.k[i]];b.classList.add("buka");b.setAttribute("aria-label",c[0]);
  b.nextElementSibling.innerHTML=`<h3>${c[0]}</h3><p>${c[i==2?2:1]}</p>`};
