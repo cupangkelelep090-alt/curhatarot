@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CurhaTarot: Tempat Curhat Online + Tarot Gratis</title>
-<meta name="description" content="Tulis curhatmu tanpa daftar dan tanpa nama, lalu buka 3 kartu tarot gratis buat bahan refleksi. Curhatmu nggak dikirim ke mana-mana.">
+<meta name="description" content="Tulis curhatmu tanpa daftar dan tanpa nama, lalu buka 3 kartu tarot gratis buat bahan refleksi. Bisa juga dibalas teman curhat, anonim dan gratis.">
 <meta name="theme-color" content="#7A3CF0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%237A3CF0'/%3E%3Cpath d='M140 55h232q35 0 35 35v282q0 35-35 35H253l-71 57q-13 10-13-7v-50h-29q-35 0-35-35V90q0-35 35-35Z' fill='%23FFF8EC'/%3E%3Cpath d='M189 139q13 46 59 59-46 13-59 59-13-46-59-59 46-13 59-59Z' fill='%237A3CF0'/%3E%3Cpath d='M286 190q39 50 78 0' fill='none' stroke='%2325104A' stroke-width='25' stroke-linecap='round'/%3E%3Cpath d='M214 284h84q-3 50-42 50t-42-50Z' fill='%2325104A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,11 +88,23 @@ nav a.x{display:none}
 .dua{grid-template-columns:1fr;gap:40px}
 section.p{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.setuju{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-bottom:12px;cursor:pointer}
+.setuju input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--pur)}
+#izin{padding-left:30px}
+.kode{background:var(--cream);color:var(--ink);border-radius:18px;padding:24px;margin-top:64px}
+.kode h2{font-size:28px;margin-bottom:8px}.kode code{display:block;font:700 21px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:12px 0}
+#ceritalist{columns:2;column-gap:20px;margin-top:28px}
+.cerita{break-inside:avoid;background:#eadfff;border-radius:18px;padding:22px;margin-bottom:20px}
+.cerita p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.cerita .balas,.catat .balas{background:var(--pur);color:var(--cream);border-radius:14px;padding:14px;margin-top:12px}
+#cek{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+#cek input{flex:1 1 280px;font:500 17px Onest,sans-serif;color:var(--ink);padding:14px;border:2px solid var(--pur);border-radius:12px;background:var(--cream)}
+@media(max-width:720px){#ceritalist{columns:1}}
 </style>
 </head>
 <body>
 <div class="meja"><div class="w">
-<nav><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><a class="x" href="#cara">Cara main</a><a href="#diary">Diary</a><a href="#tanya">Tanya jawab</a></nav>
+<nav><a class="logo" href="#" aria-label="CurhaTarot">curha<b>T</b>arot</a><a class="x" href="#cara">Cara main</a><a href="#cerita">Cerita</a><a href="#diary">Diary</a><a href="#tanya">Tanya jawab</a></nav>
 <main>
 <div id="kipas" aria-hidden="true"></div>
 <h1>Curhat dulu, buka kartu kemudian.</h1>
@@ -102,13 +114,20 @@ section.p{padding:64px 0}}
 <label for="teks">Lagi kepikiran apa?</label>
 <textarea id="teks" maxlength="3000" required placeholder="Jadi gini..."></textarea>
 <fieldset><legend>Ini soal apa?</legend><div class="mood" id="mood"></div></fieldset>
-<div class="aksi"><button class="btn">Selesai, buka kartuku</button><span class="kecil">Curhatmu nggak dikirim ke mana-mana.</span></div>
+<div id="opsi" hidden>
+<label class="setuju"><input type="checkbox" id="mauBalas"><span>Kirim ke teman curhat biar dibalas (gratis)</span></label>
+<div id="izin" hidden>
+<label class="setuju"><input type="checkbox" id="setuju"><span>Aku 18 tahun ke atas dan setuju curhatku disimpan tanpa nama dan dibaca tim CurhaTarot. Aku ngerti mereka teman cerita, bukan psikolog.</span></label>
+<label class="setuju"><input type="checkbox" id="publik"><span>Boleh ditampilin anonim di website biar yang lain ngerasa ditemenin. (Nggak wajib. Nama dan detail pribadi disensor dan dicek dulu.)</span></label>
+</div></div>
+<div class="aksi"><button class="btn" id="kirimBtn">Selesai, buka kartuku</button><span class="kecil" id="catatan" role="status">Curhatmu cuma dikirim kalau kamu sendiri yang milih.</span></div>
 </form>
 <div class="bantuan" id="bantuan" role="alert" hidden>
 <h2>Sebentar, kamu lagi aman nggak?</h2>
 <p>Yang kamu tulis kedengarannya berat banget, dan kamu nggak harus nanggung ini sendirian. Tolong hubungi orang yang kamu percaya sekarang, atau telepon <a href="tel:119"><b>119 ext 8</b></a> (juga lewat <a href="https://www.healing119.id" rel="noopener"><b>healing119.id</b></a>) buat ngobrol sama konselor. Kalau kamu dalam bahaya, langsung telepon <a href="tel:112"><b>112</b></a> atau ke IGD terdekat.</p>
 <p>Kartunya kita simpan dulu ya. Kamu lebih penting.</p>
 </div>
+<div class="kode" id="kotakKode" hidden><h2>Curhatmu udah terkirim</h2><p>Simpan kode ini buat ngecek balasan atau ngehapus curhatmu. Kodenya nggak bisa dipulihin kalau hilang.</p><code id="kode"></code><button class="btn" type="button" id="salin">Salin kode</button></div>
 <div id="hasil" hidden>
 <h2 id="judul" tabindex="-1"></h2>
 <p class="sub">Tap kartunya satu-satu. Pelan-pelan aja.</p>
@@ -123,10 +142,14 @@ section.p{padding:64px 0}}
 <div><h2>Cara bacanya</h2><p><b>Kartu pertama</b> soal yang lagi kamu rasain.</p><p><b>Kartu kedua</b> soal sisi yang mungkin belum kamu lihat.</p><p><b>Kartu ketiga</b> ngasih satu langkah kecil yang bisa dicoba besok.</p><p>Nggak relate? Nggak apa-apa. Ambil yang kepake, tinggalin sisanya.</p></div>
 </div></section>
 
-<section class="p" id="diary"><div class="w"><h2>Diary kamu</h2><p>Cuma kesimpan di browser ini. Kalau data browser dihapus, diary-nya ikut hilang.</p><div id="daftar"></div></div></section>
+<section class="p" id="cerita"><div class="w"><h2>Kamu nggak sendirian</h2><p id="ceritainfo">Belum ada cerita yang dibagiin. Cerita cuma tampil kalau pemiliknya ngizinin.</p><div id="ceritalist"></div></div></section>
+
+<section class="p" id="diary"><div class="w"><div id="blokcek" hidden><h2>Cek balasan</h2><p>Masukin kode yang kamu dapat waktu ngirim curhat.</p><form id="cek"><input id="kodecek" aria-label="Kode curhat" placeholder="Contoh: 1A2B3-..." autocomplete="off" required><button class="btn">Lihat balasan</button></form><div id="hasilcek" role="status" style="margin-bottom:64px"></div></div><h2>Diary kamu</h2><p>Cuma kesimpan di browser ini. Kalau data browser dihapus, diary-nya ikut hilang.</p><div id="daftar"></div></div></section>
 
 <section class="p" id="tanya"><div class="w"><h2>Yang sering bikin penasaran</h2>
-<details><summary>Curhatku dibaca orang nggak?</summary><p>Nggak. Tulisanmu diproses di browser kamu sendiri dan nggak dikirim ke server kami. Kalau kamu simpan ke diary, orang lain yang pakai perangkat dan browser yang sama bisa membukanya.</p></details>
+<details><summary>Curhatku dibaca orang nggak?</summary><p>Kalau kamu nggak milih “Kirim ke teman curhat”, tulisanmu cuma ada di browser kamu. Kalau kamu kirim, tulisanmu disimpan di server Netlify di Amerika Serikat tanpa nama, dan dibaca tim CurhaTarot. Orang lain baru bisa baca kalau kamu ngizinin, setelah detail pribadinya disensor.</p></details>
+<details><summary>Siapa yang balas curhatku?</summary><p>Tim teman curhat CurhaTarot, orang beneran dan bukan AI. Mereka bukan psikolog, jadi balasannya dukungan dari teman, bukan diagnosis atau terapi. Balasannya juga nggak instan, jadi jangan dipakai buat keadaan darurat.</p></details>
+<details><summary>Bisa hapus curhatku?</summary><p>Bisa. Masukin kodemu di bagian Cek balasan, terus pilih Hapus curhat. Curhat dan balasannya langsung kehapus, termasuk yang tampil di website.</p></details>
 <details><summary>Beneran gratis?</summary><p>Iya. Curhat dan buka tiga kartu gratis, tanpa daftar.</p></details>
 <details><summary>Ramalannya akurat?</summary><p>Kartunya diambil acak, buat hiburan dan refleksi. Jangan dipakai buat mutusin hal besar soal kesehatan, uang, atau hukum.</p></details>
 <details><summary>Ini pengganti psikolog?</summary><p>Bukan. Kalau sedih atau cemasnya nggak hilang-hilang atau mulai ganggu keseharian, ngobrol sama psikolog atau puskesmas terdekat ya.</p></details>
@@ -166,11 +189,27 @@ const M={"Cinta":"Soal hati memang nggak pernah simpel.","Keluarga":"Rumah kadan
 $("mood").innerHTML=Object.keys(M).map((m,i)=>`<label><input type="radio" name="m" value="${m}"${i==6?" checked":""}><span>${m}</span></label>`).join("");
 const bahaya=/bunuh diri|bundir|akhiri hidup|mengakhiri hidup|ngakhirin hidup|(pengen|pengin|ingin|mau|mending|pgn|pingin)( \S+)? (mati|mokad)\b|(ga|gak|nggak|ngga|enggak|tidak|tak)( \S+)? (mau|pengen|ingin|pengin|kuat) hidup|(nyakitin|menyakiti|nyakiti|lukai|melukai|ngelukain) diri|self ?harm|suicid|nyilet|sayat|capek hidup|cape hidup|lelah hidup/i;
 let kini=null;
-$("form").onsubmit=e=>{e.preventDefault();
- const t=$("teks").value.trim();if(!t)return;
- if(bahaya.test(t)){$("hasil").hidden=true;$("bantuan").hidden=false;$("bantuan").scrollIntoView({block:"center"});return}
- $("bantuan").hidden=true;
- tarik(t,document.querySelector("[name=m]:checked").value)};
+const minta=async(aksi,d)=>{const r=await fetch("/api/"+aksi,d?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}:{});const j=await r.json();if(!r.ok&&!j.bahaya)throw Error(j.pesan||"Gagal, coba lagi ya.");return j};
+const tolong=()=>{$("hasil").hidden=true;$("kotakKode").hidden=true;$("bantuan").hidden=false;$("bantuan").scrollIntoView({block:"center"})};
+$("form").onsubmit=async e=>{e.preventDefault();
+ const t=$("teks").value.trim(),m=document.querySelector("[name=m]:checked").value;if(!t)return;
+ if(bahaya.test(t))return tolong();
+ $("bantuan").hidden=true;$("kotakKode").hidden=true;
+ if($("mauBalas").checked){
+  if(!$("setuju").checked){$("catatan").textContent="Centang persetujuannya dulu, atau matiin pilihan kirim.";return}
+  $("kirimBtn").disabled=true;$("catatan").textContent="Lagi ngirim...";
+  try{const j=await minta("kirim",{teks:t,topik:m,setuju:true,publik:$("publik").checked});if(j.bahaya){$("catatan").textContent="";return tolong()}$("kode").textContent=j.kode;$("kotakKode").hidden=false;$("catatan").textContent="Terkirim. Kodenya ada di bawah.";tarik(t,m);$("kotakKode").scrollIntoView({block:"start"});$("mauBalas").checked=$("setuju").checked=$("publik").checked=false;$("izin").hidden=true}
+  catch(x){$("catatan").textContent=x.message}finally{$("kirimBtn").disabled=false}
+ }else tarik(t,m)};
+$("mauBalas").onchange=e=>{$("izin").hidden=!e.target.checked};
+$("salin").onclick=async()=>{try{await navigator.clipboard.writeText($("kode").textContent);$("salin").textContent="Udah disalin"}catch{$("salin").textContent="Salin manual ya"}setTimeout(()=>$("salin").textContent="Salin kode",2000)};
+const buat=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;return n};
+$("cek").onsubmit=async e=>{e.preventDefault();const o=$("hasilcek"),kode=$("kodecek").value;o.textContent="Bentar ya...";
+ try{const c=await minta("lihat",{kode});o.textContent="";const d=buat("div","","catat");d.append(buat("b",c.topik),buat("p",c.teks));c.balasan.forEach(b=>d.append(buat("p",b.nama+": "+b.teks,"balas")));if(!c.balasan.length)d.append(buat("p","Belum ada balasan. Cek lagi nanti ya."));
+  const h=buat("button","Hapus curhat");let y=false;h.type="button";h.onclick=async()=>{if(!y){y=true;h.textContent="Yakin? Klik sekali lagi buat hapus permanen";return}try{await minta("hapus",{kode});o.textContent="Curhatmu udah dihapus.";cerita()}catch(x){h.textContent=x.message}};d.append(h);o.append(d)}
+ catch(x){o.textContent=x.message}};
+async function cerita(){try{const a=await minta("cerita"),l=$("ceritalist");l.textContent="";if(!a.length)return;$("ceritainfo").textContent="Cerita dari orang-orang yang ngizinin curhatnya dibaca, tanpa nama.";a.forEach(c=>{const d=buat("div","","cerita");d.append(buat("b",c.topik),buat("p",c.teks));c.balasan.forEach(b=>d.append(buat("p",b.nama+": "+b.teks,"balas")));l.append(d)})}catch{}}
+minta("status").then(j=>{$("opsi").hidden=$("blokcek").hidden=!j.buka}).catch(()=>{});cerita();
 function tarik(t,m){const d=K.map((_,i)=>i),k=[];
  while(k.length<3)k.push(d.splice(Math.floor(Math.random()*d.length),1)[0]);
  kini={t,m,k,w:Date.now()};$("judul").textContent=M[m]||"Ini tiga kartu buat kamu.";$("info").textContent="";$("simpan").disabled=false;
